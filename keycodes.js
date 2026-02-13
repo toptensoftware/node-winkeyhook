@@ -185,6 +185,8 @@ export function nameOfKey(vkey) {
 }
 
 export function codeOfKey(name) {
+  if (typeof(name) === 'number')
+    return name;
   const entry = vkeyCodeMap.get(name);
   return entry ? entry.vk : 0;
 }   

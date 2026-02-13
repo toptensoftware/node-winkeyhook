@@ -1,7 +1,7 @@
-import { EventEmitter } from 'events';
 import bindings from 'bindings';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
+import { codeOfKey } from "./keycodes.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -61,7 +61,7 @@ function stop()
 function update() 
 {
     // Stop if no-one interested
-    if (monitorCallbacks.length == 0 && hookedKeys.length == 0)
+    if (monitorCallbacks.length == 0 && hookedKeys.size == 0)
     {
         stop();
         return;
@@ -92,6 +92,9 @@ function update()
 
 export function hookKey(vkey, callback)
 {
+    if (typeof(vkey) === 'string')
+        vkey = codeOfKey(vkey);
+
     // Create entry
     let e = {
         vkey, 
